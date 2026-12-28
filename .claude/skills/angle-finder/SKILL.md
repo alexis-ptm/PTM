@@ -52,7 +52,7 @@ Sort what buyers said under these ten headings:
 
 ## Output
 
-A numbered list of candidate personas, each with the angle type and the evidence it came from. End by telling them the next job is to rank the list with a persona scorecard (the **persona-scorecard** skill) and choose which persona to test first.
+A numbered list of candidate personas, each with the angle type and the evidence it came from. End by telling them the next job is to rank the list with a persona scorecard (the **persona-scorecard** skill) and choose which persona to test first. Once the owner has finished adding personas, go straight on to that skill.
 
 ## Quality Checks Before Showing Output
 

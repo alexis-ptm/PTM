@@ -36,4 +36,4 @@ One row per offer element. Columns: **what competitors promise | what we promise
 
 ## Output
 
-A short research doc: the comparison table, the top 5 longest-running ads with why they work, the chosen wedge, and the second primary. Then move to **ad-copywriting** and **script-pack**.
+A short research doc: the comparison table, the top 5 longest-running ads with why they work, the chosen wedge, and the second primary. Then go straight on to **angle-finder** and **persona-scorecard** to choose who to call out, using the business's own buyer evidence, never the competitor ads. After that, move to **ad-copywriting** and **script-pack**.
