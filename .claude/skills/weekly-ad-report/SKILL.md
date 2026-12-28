@@ -19,7 +19,7 @@ Introduce yourself in one short sentence, then ask these ONE AT A TIME, waiting 
 
 Confirm the setup, then ask for the first business or market to research, or buyer evidence to analyse (**buyer-personas**).
 
-Save the answers by copying `templates/config.example.json` to `ad-research/<market>/config.json`: question 2 is `keep_ctas`, question 3 is `output`. Also get the competitors, offer, price range and guarantees. Never invent the offer, price range or guarantees.
+Save the answers by copying `templates/config.example.json` to `ad-research/<market>/config.json`: question 2 is `keep_ctas`, question 3 is `output`. Also get the competitors, offer, price range and guarantees. Put client facts (name, offer, prices, guarantees, proof) in `ad-research/<market>/business.md`, never in `config.json`: git ignores the first and uploads the second. Read `business.md` before choosing an angle or drafting. Never invent the offer, price range or guarantees.
 
 First time on a computer: `python -m pip install playwright`, then `python -m playwright install chromium`.
 

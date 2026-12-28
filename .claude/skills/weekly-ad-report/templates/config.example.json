@@ -1,5 +1,5 @@
 {
-  "business": "REPLACE: who we are positioning, what they sell, price range, offer, confirmed guarantees",
+  "business": "Client facts are in business.md in this folder (private, not in git). If it is missing, ask the user.",
   "competitors": ["REPLACE with a competitor's Facebook page name"],
   "metro": ["REPLACE with service + city", "REPLACE with service + state"],
   "national": ["REPLACE with an offer phrase, e.g. kitchen remodel financing"],

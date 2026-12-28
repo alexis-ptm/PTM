@@ -1,5 +1,5 @@
 {
-  "business": "Tree service. Service area: Raleigh, Cary, Wake Forest, Chapel Hill, Holly Springs, Apex, Creedmoor and Fuquay-Varina, NC. NOT YET PROVIDED: business name, job sizes, price range, offer, guarantees. Ask the user, never invent them.",
+  "business": "Client facts are in business.md in this folder (private, not in git). If it is missing, ask the user.",
   "competitors": [
     "Molina's Tree Care"
   ],

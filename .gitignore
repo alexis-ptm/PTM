@@ -14,3 +14,6 @@ ad-research/*/runs/
 
 # Buyer quotes and persona work (can contain customer details)
 ad-research/*/personas/
+
+# Private client facts
+ad-research/*/business.md
