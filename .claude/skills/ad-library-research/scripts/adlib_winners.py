@@ -7,7 +7,9 @@ paying for — that is the only performance signal available from the outside.
 Short-running ads are noise; they may be killed next week.
 
 Usage:
-  python scripts/adlib_winners.py <dir-of-raw-json> [--min-days 30]
+  python scripts/adlib_winners.py <dir-of-raw-json> [--min-days 30] [--all]
+
+Keeps only direct-response lead ads (see adlib_filter.py); --all turns that off.
 """
 
 import argparse
@@ -15,6 +17,8 @@ import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
+
+from adlib_filter import DEFAULT_CTAS, annotate
 
 TEMPLATE = re.compile(r"\{\{.*?\}\}")
 
@@ -49,10 +53,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dirpath")
     ap.add_argument("--min-days", type=int, default=30)
+    ap.add_argument("--ctas", nargs="+", default=DEFAULT_CTAS,
+                    help="buttons that count as a lead ad")
+    ap.add_argument("--all", action="store_true", help="skip the lead-ad filter")
     args = ap.parse_args()
 
-    ads = load(args.dirpath)
-    print(f"{len(ads)} unique ads loaded\n")
+    ads = [annotate(a, args.ctas) for a in load(args.dirpath)]
+    print(f"{len(ads)} unique ads loaded")
+    calls = [a for a in ads if a["bucket"] == "call_message"]
+    if not args.all:
+        dropped = Counter(a["filter_reason"] for a in ads if a["bucket"] == "excluded")
+        ads = [a for a in ads if a["bucket"] == "qualifying"]
+        print(f"{len(ads)} qualifying | {len(calls)} call/message | "
+              f"{sum(dropped.values())} dropped: {dict(dropped.most_common(8))}")
+    print()
 
     by_page = defaultdict(list)
     for a in ads:
@@ -79,7 +93,8 @@ def main():
     print("=" * 78)
     for a in winners[:40]:
         print(f"\n--- {a['days_running']}d | {a['page_name']} | {a['format']} | "
-              f"CTA: {a.get('cta_text')} | since {a.get('start_readable')}")
+              f"CTA: {a.get('cta_text')} | since {a.get('start_readable')}"
+              + (f" | {a['signal']}" if a["signal"] else ""))
         print(f"    HEADLINE: {a.get('title')}")
         body = TEMPLATE.sub("", a.get("body_text") or "").strip()
         print("    " + body[:600].replace("\n", "\n    "))
@@ -94,6 +109,13 @@ def main():
     print("\nOPENING LINES (the hooks that keep getting paid for):")
     for h in hooks[:30]:
         print("  •", h)
+
+    if calls and not args.all:
+        calls.sort(key=lambda a: a.get("days_running") or 0, reverse=True)
+        print("\nCALL / MESSAGE ADS (not qualifying, but their promises are taken):")
+        for a in calls[:20]:
+            body = TEMPLATE.sub("", a.get("body_text") or "").strip().split("\n")[0]
+            print(f"  {a.get('days_running') or 0:>4}d | {a['page_name']} | {body[:80]}")
 
 
 if __name__ == "__main__":

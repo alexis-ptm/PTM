@@ -34,6 +34,16 @@ One row per offer element. Columns: **what competitors promise | what we promise
 - **Confirm every guarantee in writing** (number and scope) before it goes on camera. A claim the business won't honor is the one mistake here that costs real money. Websites and forms often disagree with each other.
 - **Financing and discount hooks win on cost per lead and lose on quality.** They select for price sensitivity. A numbered written guarantee with a penalty selects for buyers who have the money. Demote financing to the last line.
 
+## Competitor log
+
+One entry per competitor, exactly 3 fields:
+
+1. **Competitor:** business name + direct Meta Ad Library link
+2. **What we found:** qualifying ad count, longest run durations (flag 90+, 180+, 500+ days), recurring hooks and offers, instant form or landing page
+3. **Idea to test:** one concrete promise, offer or angle nobody in this pull makes
+
+Mention call or message ads under "What we found" as a separate count. An idea that appears in one is not unclaimed.
+
 ## Output
 
-A short research doc: the comparison table, the top 5 longest-running ads with why they work, the chosen wedge, and the second primary. Then move to **ad-copywriting** and **script-pack**.
+A short research doc: the competitor log, the crowded claims everyone repeats, the comparison table, the top 5 longest-running ads with why they work, the chosen wedge, and the second primary. Then move to **ad-copywriting** and **script-pack**.

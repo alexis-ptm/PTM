@@ -12,12 +12,14 @@ never used as a baseline. Exits 1, with no changes.json, if Meta blocked the pul
 import argparse
 import json
 import sys
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
 RESEARCH = Path(__file__).resolve().parents[2] / "ad-library-research" / "scripts"
 sys.path.insert(0, str(RESEARCH))
 
+from adlib_filter import DEFAULT_CTAS, annotate, by_competitor  # noqa: E402
 from adlib_winners import is_real_copy  # noqa: E402
 
 GROUPS = ("competitors", "metro", "national")
@@ -46,8 +48,11 @@ def ids(ads):
     return {str(a["ad_archive_id"]) for a in ads if a.get("ad_archive_id")}
 
 
-def compare(now, before, min_days):
+def compare(now, before, min_days, keep_ctas=DEFAULT_CTAS):
     """now / before: {query: [ads]}; before is None on the first run."""
+    now = {q: [annotate(a, keep_ctas) for a in ads] for q, ads in now.items()}
+    if before is not None:
+        before = {q: [annotate(a, keep_ctas) for a in ads] for q, ads in before.items()}
     unique = {str(a["ad_archive_id"]): a
               for ads in now.values() for a in ads if a.get("ad_archive_id")}
     ranked = sorted(unique.values(),
@@ -57,7 +62,13 @@ def compare(now, before, min_days):
         "queries": {q: len(ads) for q, ads in now.items()},
         "empty_queries": [q for q, ads in now.items() if not ads],
         "first_run": before is None,
-        "winners": [a for a in ranked if (a.get("days_running") or 0) >= min_days
+        "buckets": dict(Counter(a["bucket"] for a in ranked)),
+        "dropped_because": dict(Counter(
+            a["filter_reason"] for a in ranked if a["bucket"] == "excluded")),
+        "competitors": by_competitor(ranked),
+        "call_message_ads": [a for a in ranked if a["bucket"] == "call_message"],
+        "winners": [a for a in ranked if a["bucket"] == "qualifying"
+                    and (a.get("days_running") or 0) >= min_days
                     and is_real_copy(a.get("body_text"))],
         "new_ads": [],
         "no_longer_seen": [],
@@ -106,11 +117,13 @@ def main():
 
     prev = previous_run(base / "runs", today)
     before = json.loads((prev / "raw-all.json").read_text(encoding="utf-8")) if prev else None
-    result = compare(now, before, cfg.get("min_days", 60))
+    result = compare(now, before, cfg.get("min_days", 60),
+                     cfg.get("keep_ctas", DEFAULT_CTAS))
     result["compared_with"] = prev.name if prev else None
     (run_dir / "changes.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
 
-    print(f"\n{result['total_ads']} ads | {len(result['winners'])} long-runners | "
+    print(f"\n{result['total_ads']} ads | {result['buckets'].get('qualifying', 0)} qualifying | "
+          f"{len(result['winners'])} long-runners | "
           f"{len(result['new_ads'])} new | {len(result['no_longer_seen'])} no longer seen")
     print(f"-> {run_dir / 'changes.json'}")
     return 0

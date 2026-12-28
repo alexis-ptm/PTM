@@ -213,6 +213,8 @@ def flatten(ad, query=""):
     cards = snap.get("cards") or []
     if not text and cards:
         text = (cards[0] or {}).get("body")
+    # Carousel ads often keep the button and link on the first card only.
+    card = (cards[0] or {}) if cards else {}
     videos = snap.get("videos") or []
     images = snap.get("images") or []
     fmt = "video" if videos else ("image" if images else "other")
@@ -232,10 +234,10 @@ def flatten(ad, query=""):
         "format": fmt,
         "video_count": len(videos),
         "image_count": len(images),
-        "cta_text": snap.get("cta_text"),
-        "cta_type": snap.get("cta_type"),
+        "cta_text": snap.get("cta_text") or card.get("cta_text"),
+        "cta_type": snap.get("cta_type") or card.get("cta_type"),
         "title": snap.get("title") or (cards[0].get("title") if cards else None),
-        "link_url": snap.get("link_url"),
+        "link_url": snap.get("link_url") or card.get("link_url"),
         "caption": snap.get("caption"),
         "body_text": (text or "").strip(),
         "publisher_platform": ad.get("publisher_platform"),

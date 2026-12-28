@@ -11,3 +11,6 @@ __pycache__/
 
 # Weekly ad report output (stays on the computer that ran it)
 ad-research/*/runs/
+
+# Buyer quotes and persona work (can contain customer details)
+ad-research/*/personas/

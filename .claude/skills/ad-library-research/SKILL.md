@@ -46,6 +46,23 @@ python scripts/adlib_winners.py ad-research/<project> --min-days 60
 
 Meta shows a commercial ad only while it is active and publishes no spend. So an ad still live after 250 days is the only outside proof that it works. Rule of thumb: **500+ days = profitable.**
 
+| Days running | Flag it as |
+| --- | --- |
+| 90+ | Strong signal |
+| 180+ | Very strong signal |
+| 500+ | Proven long-running winner |
+
+## 3. Keep only direct-response lead ads
+
+`adlib_winners.py` applies this by default (`--ctas` changes the buttons, `--all` turns it off):
+
+- **Keep:** "Learn More", "Get Quote" or "See Details" going to a Meta instant form (`fb.me`) or a landing page.
+- **List separately:** call, Messenger and WhatsApp ads. They never count as qualifying, but check their promises before calling anything unclaimed. In urgent trades (HVAC repair, storm roofing) calls may be a main lead source.
+- **Drop:** no link, social-page links, hiring and catalog ads.
+- **You drop by reading:** brand blurbs, boosted posts, holiday and awareness posts with no offer. The script can't recognise these.
+
+If most ads are dropped for one CTA (such as "Book Now"), tell the user and ask whether to keep it.
+
 ## Read the results carefully
 
 - **Filter noise first.** Keyword sweeps pull in whoever bought the same words (dropshippers, realtors, unrelated trades). Keep relevant page names and body copy, then dedupe identical copy keeping the longest-running one.

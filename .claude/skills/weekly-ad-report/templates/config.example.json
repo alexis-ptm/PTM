@@ -3,6 +3,8 @@
   "competitors": ["REPLACE with a competitor's Facebook page name"],
   "metro": ["REPLACE with service + city", "REPLACE with service + state"],
   "national": ["REPLACE with an offer phrase, e.g. kitchen remodel financing"],
+  "keep_ctas": ["Learn More", "Get Quote", "See Details"],
+  "output": "REPLACE: where and how the user wants finished logs saved",
   "min_days": 60,
   "scrolls": 8
 }
