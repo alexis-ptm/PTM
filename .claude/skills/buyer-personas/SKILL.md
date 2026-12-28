@@ -68,7 +68,7 @@ Score each from 1 (no) to 5 (clearly yes):
 - Score ONLY from the evidence or what the user tells you.
 - Mark any guess with `?` (such as `3?`) and ask the user about it, one question at a time. Start with guesses that could change first place.
 - Reviews and calls rarely show market size, so "Lots of them" is usually a guess. Do not pass off how often a quote appears as market size.
-- On a tie, rank the one with fewer guesses first and say it was a tie.
+- Show ties as ties, for the user to break.
 
 ### Output
 

@@ -1,0 +1,26 @@
+{
+  "business": "Tree service. Service area: Raleigh, Cary, Wake Forest, Chapel Hill, Holly Springs, Apex, Creedmoor and Fuquay-Varina, NC. NOT YET PROVIDED: business name, job sizes, price range, offer, guarantees. Ask the user, never invent them.",
+  "competitors": [],
+  "metro": [
+    "tree service Raleigh",
+    "tree removal Raleigh",
+    "tree service Cary",
+    "tree service Wake Forest",
+    "tree service Chapel Hill",
+    "tree service Holly Springs",
+    "tree service Apex",
+    "tree service Creedmoor",
+    "tree service Fuquay-Varina",
+    "tree service North Carolina",
+    "tree removal NC"
+  ],
+  "national": [
+    "tree removal free estimate",
+    "tree trimming quote",
+    "storm damage tree removal"
+  ],
+  "keep_ctas": ["Learn More", "Get Quote", "See Details"],
+  "output": "Google Docs in the user's Google Drive: competitor logs and persona scorecards",
+  "min_days": 90,
+  "scrolls": 8
+}
