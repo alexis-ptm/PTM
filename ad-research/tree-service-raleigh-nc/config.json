@@ -1,6 +1,8 @@
 {
   "business": "Tree service. Service area: Raleigh, Cary, Wake Forest, Chapel Hill, Holly Springs, Apex, Creedmoor and Fuquay-Varina, NC. NOT YET PROVIDED: business name, job sizes, price range, offer, guarantees. Ask the user, never invent them.",
-  "competitors": [],
+  "competitors": [
+    "Molina's Tree Care"
+  ],
   "metro": [
     "tree service Raleigh",
     "tree removal Raleigh",
@@ -19,8 +21,12 @@
     "tree trimming quote",
     "storm damage tree removal"
   ],
-  "keep_ctas": ["Learn More", "Get Quote", "See Details"],
-  "output": "Google Docs in the user's Google Drive: competitor logs and persona scorecards",
+  "keep_ctas": [
+    "Learn More",
+    "Get Quote",
+    "See Details"
+  ],
+  "output": "The user's client tracker. Location NOT YET PROVIDED: ask before saving.",
   "min_days": 90,
   "scrolls": 8
 }
